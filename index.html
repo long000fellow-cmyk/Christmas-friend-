@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find Your Christmas Friend</title>
+  <meta name="description" content="A free Secret Santa draw. Add names, draw, and pass the device around so everyone finds their Christmas friend.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main class="card">
+    <header>
+      <div class="emoji">🎄</div>
+      <h1>Find Your Christmas Friend</h1>
+      <p class="sub">Add everyone's name, draw, then pass the device around. Each person privately sees who they're gifting.</p>
+    </header>
+
+    <!-- Step 1: setup -->
+    <section id="setup">
+      <div class="row">
+        <input id="nameInput" type="text" placeholder="Enter a name" maxlength="30" autocomplete="off">
+        <button id="addBtn" class="btn">Add</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+
+      <ul id="people" class="people"></ul>
+
+      <div class="row two">
+        <label>Budget (optional)
+          <input id="budget" type="text" placeholder="e.g. ₹500" maxlength="20">
+        </label>
+        <label>Gift date (optional)
+          <input id="giftDate" type="date">
+        </label>
+      </div>
+
+      <button id="drawBtn" class="btn big" disabled>🎁 Draw names</button>
+      <p class="hint">Need at least 3 people. Nothing is sent anywhere. Everything stays in your browser.</p>
+    </section>
+
+    <!-- Step 2: pass the device -->
+    <section id="reveal" hidden>
+      <p class="progress" id="progress"></p>
+      <div id="pickStage">
+        <h2>Pass the device to</h2>
+        <div class="bigname" id="currentName"></div>
+        <button id="showBtn" class="btn big">👀 Show my Christmas friend</button>
+      </div>
+      <div id="resultStage" hidden>
+        <h2>You are gifting</h2>
+        <div class="bigname result" id="resultName"></div>
+        <p id="extra" class="extra"></p>
+        <button id="hideBtn" class="btn big">🙈 Hide &amp; pass on</button>
+      </div>
+    </section>
+
+    <!-- Step 3: done -->
+    <section id="done" hidden>
+      <div class="emoji">🎅</div>
+      <h2>All set!</h2>
+      <p>Everyone has found their Christmas friend. Keep it secret until the big day.</p>
+      <button id="restartBtn" class="btn big">Start over</button>
+    </section>
+  </main>
+
+  <footer>Made with ❤️ · Hosted on GitHub Pages</footer>
+  <script src="script.js"></script>
+</body>
+</html>
